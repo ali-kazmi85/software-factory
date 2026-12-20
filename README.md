@@ -29,14 +29,28 @@ Parallel "lanes" (several issues at once) are an optional add-on, for once the s
 
 ## Install
 
-In Claude Code:
+### With the skills CLI ([skills.sh](https://www.skills.sh/))
+
+For Claude Code, across all your projects:
+
+```
+npx skills add ali-kazmi85/software-factory -g -a claude-code
+```
+
+- **One project only:** leave out `-g`. The skill goes into that project's `.claude/skills/`, where you can commit it for your team.
+- **Other agents:** pass a different `-a` value (for example `-a codex`), or leave it out and the CLI asks which agents to install for.
+- **Updates:** `npx skills update` (add `-g` for a global install).
+
+### As a Claude Code plugin
 
 ```
 /plugin marketplace add ali-kazmi85/software-factory
 /plugin install software-factory@software-factory
 ```
 
-Or copy `skills/software-factory` into `~/.claude/skills/`.
+### By hand
+
+Copy `skills/software-factory` into `~/.claude/skills/`.
 
 ## Use
 
