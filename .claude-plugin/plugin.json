@@ -1,0 +1,9 @@
+{
+  "name": "software-factory",
+  "version": "0.1.0",
+  "description": "Set up an autonomous Claude Code software factory in any GitHub repo: a /next-task coordinator with fresh builder, QA and reviewer subagents, a deterministic picker, CI as the merge gate, a self-improvement tracker, and a PRD-to-backlog step.",
+  "author": { "name": "Ali Kazmi" },
+  "homepage": "https://github.com/ali-kazmi85/software-factory",
+  "license": "MIT",
+  "keywords": ["factory", "autonomous", "agents", "github", "backlog"]
+}

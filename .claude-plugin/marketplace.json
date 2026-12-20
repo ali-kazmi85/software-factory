@@ -1,0 +1,15 @@
+{
+  "name": "software-factory",
+  "description": "A Claude Code skill that sets up an autonomous software factory in any GitHub repo.",
+  "owner": {
+    "name": "Ali Kazmi"
+  },
+  "plugins": [
+    {
+      "name": "software-factory",
+      "source": "./",
+      "description": "Set up an autonomous Claude Code software factory in any GitHub repo.",
+      "version": "0.1.0"
+    }
+  ]
+}
