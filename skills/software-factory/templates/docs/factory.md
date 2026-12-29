@@ -29,7 +29,7 @@ claude                      # auto mode (or acceptEdits), so a loop isn't stalle
 ## Labels
 
 - `factory`: part of the backlog. `factory:in-progress`: claimed by a run (a dead run's issue is resumed next time).
-- `factory:blocked`: needs you; the latest comment says what. Fix it, then remove the label.
+- `factory:blocked`: needs you; the latest comment says what. Fix it, or answer by editing the issue's description, then remove the label. An answer in a comment counts only from the repo's owner or from the account the factory runs as; in an organization's repo, that means only the latter.
 - `factory:triage`: a follow-up a run filed. Remove the label (optionally adding a priority) to queue it, or close it.
 - `factory:decisions`: shipped with decisions for you to look at, in a `## Decisions shipped` comment. Filter on it with closed issues included. Remove it once you've read them, if you like; nothing depends on it.
 - `factory:needs-human-merge`: the PR changes the factory itself. CI and review passed; you review and merge.
@@ -52,7 +52,7 @@ claude                      # auto mode (or acceptEdits), so a loop isn't stalle
 
 ## Reflection
 
-A run that hit friction (an extra round, a QA failure, a CI retry, a block, an incident) proposes up to 3 improvements with evidence to the pinned tracker. Tick to approve, add `→ p<n>` to reprioritize, strike the title to reject. The next run files approved rows as issues. A PR touching `.claude/`, `factory/`, `.github/`, `CLAUDE.md` or this file waits for a human merge: the factory never changes its own rules without you seeing it.
+A run that hit friction (an extra round, a QA failure, a CI retry, a block, an incident) proposes up to 3 improvements with evidence to the pinned tracker. Tick to approve, add `→ p<n>` to reprioritize, strike the title to reject. The next run files approved rows as issues. A PR touching `.claude/`, `factory/`, `.github/`, `CLAUDE.md`, this file or the factory's scripts in `scripts/` waits for a human merge: the factory never changes its own rules without you seeing it.
 
 ## Safety
 

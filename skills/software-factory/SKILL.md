@@ -12,7 +12,7 @@ Why it works, so you can adapt it sensibly rather than copy it blindly: no agent
 Skill folder: this file's directory, called `$SKILL` below.
 
 ## 0. Preconditions
-Check, and stop with a clear list if any fail: a git repo with a GitHub remote; `gh auth status` ok; `jq` and `node` (18+) installed; a clean working tree. Look for an existing `.claude/skills/next-task`, `.claude/agents/` or `factory/`: if present, this is an update, so compare before overwriting anything.
+Check, and stop with a clear list if any fail: a git repo with a GitHub remote; `gh auth status` ok; `jq` and `node` (18+) installed; a clean working tree. Look for an existing `.claude/skills/next-task`, `.claude/agents/` or `factory/`: if present, this is an update, so compare before overwriting anything, and finish the pieces that rendering doesn't: fill the new config keys (such as `PROTECTED_AREAS`), create the missing labels (`scripts/setup-labels.sh` skips the ones that exist), confirm CI runs on draft PRs, append the lanes section again if the project uses lanes, and delete `factory/decision-issue.mjs`, which nothing uses since 0.2.0. Do it while no task is in progress.
 
 The setup itself is not a factory run, so the factory's own rules about agents don't apply yet, but treat the user's hosted resources with the same care: never run commands that load production credentials while discovering.
 
