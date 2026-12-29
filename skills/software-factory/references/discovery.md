@@ -21,9 +21,9 @@ Every value is a string; multi-line values are fine (markdown).
 
 | Key | Meaning | Example |
 |---|---|---|
-| `PROJECT_NAME` | Short product name | `Nook` |
-| `PROJECT_SUMMARY` | One sentence for the reviewer's framing | `a realtime collaborative whiteboard (React, Yjs, Hono on Vercel, Postgres).` |
-| `SLUG` | Lowercase, for temp folders | `nook` |
+| `PROJECT_NAME` | Short product name | `Acme Notes` |
+| `PROJECT_SUMMARY` | One sentence for the reviewer's framing | `a note-taking app for teams (React, Node, Postgres).` |
+| `SLUG` | Lowercase, for temp folders | `acme-notes` |
 | `DEFAULT_BRANCH` | | `main` |
 | `INSTALL_CMD` | Install from the lockfile | `pnpm install --frozen-lockfile --prefer-offline` |
 | `CHECK_CMD` | Lint + typecheck + unit tests, one command | `pnpm check` |

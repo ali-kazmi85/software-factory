@@ -9,7 +9,7 @@
       "name": "software-factory",
       "source": "./",
       "description": "Set up an autonomous Claude Code software factory in any GitHub repo.",
-      "version": "0.2.0"
+      "version": "0.2.1"
     }
   ]
 }

@@ -7,7 +7,7 @@ include "pick";
 #  - either has no area:* label, or has area:factory (it edits the files the lanes run
 #    on) or area:infra (CI, package.json, the e2e harness): such an issue runs alone;
 #  - they share an area:* label;
-#  - their numbers are equal mod 1200, so they would share an e2e port block (#80).
+#  - their numbers are equal mod 1200, so they would share an e2e port block.
 # $a and $b are {number, labels}.
 def areas: map(select(startswith("area:")));
 def alone: (areas | length == 0) or any(.[]; . == "area:factory" or . == "area:infra");
@@ -19,10 +19,10 @@ def overlaps($a; $b):
 # The first lanes, from the open issues: every factory:in-progress issue resumes (lowest
 # number first, at most $want of them), and every in-progress one, resumed or not, holds
 # its areas. Or the final answer when nothing could start: empty or blocked, as next.sh.
-# $held (a refill, #192): the issues this run's live lanes hold. Each takes up one of the
+# $held (a refill): the issues this run's live lanes hold. Each takes up one of the
 # $want lanes and never resumes; each must be open and in progress, or the answer is an
 # error, since a held issue the picker can't see could be handed out again. A refill also
-# raises the priority barrier (#276, see take).
+# raises the priority barrier (see take).
 def start($closed; $want; $held):
   sort_by(.number) as $open
   | ($open | map(select(in_progress))) as $wip
@@ -55,7 +55,7 @@ def overlap_reason($c; $taken):
 
 # Fills free lanes from the ready issues at effective priority $eff, best first (rank),
 # skipping those that overlap an issue already held or picked. With the barrier up (a
-# refill, #276), issues skipped here while a lane is still free afterwards go to "waiting":
+# refill), issues skipped here while a lane is still free afterwards go to "waiting":
 # nothing of a lower priority starts while they wait, so the caller stops filling.
 def take($eff; $times):
   reduce (.ready | map(select(.eff == $eff)) | rank($times))[] as $c (. + {skipped: []};

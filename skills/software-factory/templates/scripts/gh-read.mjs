@@ -1,4 +1,4 @@
-// Read-only GitHub REST reads for factory agents (#165). The builder and reviewer check
+// Read-only GitHub REST reads for factory agents. The builder and reviewer check
 // integration assumptions against real data, and their gh token can write, so this is the
 // lock: it accepts one narrow form, and runs `gh api --method GET …` with an argument array
 // (no shell). Everything else is refused before gh starts. Background: gh switches a call to

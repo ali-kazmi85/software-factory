@@ -2,7 +2,7 @@
 # preflight and once $open_json, $closed, $here, $settle and label_times are set. Prints one JSON line:
 #   {"status":"empty"} or {"status":"blocked","open":[…]}, as next.sh; or
 #   {"status":"lanes","lanes":[…],"overlapping":[…],"lost":[…]}, plus "waiting":[…] on a refill
-# A refill (`--holding A,B,…`, #192) picks for a run whose live lanes still hold issues A, B, …:
+# A refill (`--holding A,B,…`) picks for a run whose live lanes still hold issues A, B, …:
 # those fill that many of the N lanes, hold their areas and never come back as resume. Each
 # must be open and in progress; otherwise it fails (exit 1) before claiming anything.
 #   lanes       - up to N issues to work on at once (fewer the held ones, on a refill).
@@ -16,7 +16,7 @@
 #   lost        - ready issues picked but given up: another picker claimed the same issue
 #                 first, or an overlapping one at the same time, or a claim step failed
 #                 (stderr says which)
-#   waiting     - refills only (#276): [{"number","priority","reason"},…], the ready issues
+#   waiting     - refills only: [{"number","priority","reason"},…], the ready issues
 #                 that left the free lanes idle. A refill fills lanes one effective priority
 #                 at a time, and stops at the first priority where an issue overlaps (reason:
 #                 "runs alone", "#N runs alone", "shares area:x with #N" or "shares an e2e

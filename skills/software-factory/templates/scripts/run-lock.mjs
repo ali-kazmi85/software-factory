@@ -1,4 +1,4 @@
-// One factory coordinator per checkout (#163). Every /next-task run, with lanes or
+// One factory coordinator per checkout. Every /next-task run, with lanes or
 // without, takes this lock before it picks and gives it back when it stops, so a second
 // session can't resume the first one's in-progress issues into a lane worktree that is
 // still in use. The holder is the coordinator's Claude Code session process: `$PPID` of
@@ -99,7 +99,7 @@ async function run(args) {
     await acquire(path, holder, { name: 'run lock', timeoutMs: 0 });
   } catch (error) {
     const holding = readLock(path)?.holder;
-    // Another take is clearing a stale lock (#330): refused like a live holder.
+    // Another take is clearing a stale lock: refused like a live holder.
     const breaking = /is being taken over by PID/.test(/** @type {Error} */ (error).message);
     if (!breaking && (!holding || !alive(holding))) throw error;
     return {

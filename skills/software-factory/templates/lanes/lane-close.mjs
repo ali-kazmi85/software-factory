@@ -1,4 +1,4 @@
-// What a lanes run does after a lane closes (#277, #305), read from `.claude/lanes/lanes.log`
+// What a lanes run does after a lane closes, read from `.claude/lanes/lanes.log`
 // (one `<UTC ISO time> [#<n> | -] <event> <detail>` line per event, appended across runs):
 //   - the checkpoint: take one once CHECKPOINT_LANES lanes (`checkpoint_lanes=<k>` on the run's
 //     `run` line overrides it) have closed, or CHECKPOINT_WALL_MIN minutes have passed, since
@@ -156,7 +156,7 @@ export function laneClose(log, { triage, now }) {
 const FACTORY_PATH = /^(\.claude\/|factory\/|\.github\/|CLAUDE\.md$|docs\/factory\.md$|scripts\/run-lock\.mjs$)/i;
 const SHA = /^[0-9a-f]{7,40}$/;
 
-/** The exact line that says a PR needs no clean start (owner's rule, #305). */
+/** The exact line that says a PR needs no clean start. */
 const NO_LINE = 'Needs clean start: no';
 /** Any mention of the marker, however written: a looser match only errs towards draining. */
 const MENTION = /needs[\W_]+(?:a[\W_]+)?clean[\W_]*start/i;
