@@ -1,11 +1,11 @@
 ---
 name: software-factory
-description: Set up an autonomous Claude Code "software factory" in a GitHub-hosted project, modelled on the Nook factory. A coordinator skill (/next-task) takes one GitHub issue at a time to a merged PR, using fresh builder, QA and reviewer subagents, a deterministic picker, priority and triage labels, a proposals tracker for self-improvement, CI as the merge gate, and safety permissions. Also turns a PRD into a reviewed backlog of issues with acceptance criteria. Optional parallel lanes. Use this whenever someone wants to set up, bootstrap, install or replicate a software factory, an autonomous build loop, "/next-task" or "the Nook factory" in another repo, or wants Claude to build a product from a PRD issue by issue unattended, even if they don't say "factory".
+description: Set up an autonomous Claude Code "software factory" in a GitHub-hosted project. A coordinator skill (/next-task) takes one GitHub issue at a time to a merged PR, using fresh builder, QA and reviewer subagents, a deterministic picker, priority and triage labels, a proposals tracker for self-improvement, CI as the merge gate, and safety permissions. Also turns a PRD into a reviewed backlog of issues with acceptance criteria. Optional parallel lanes. Use this whenever someone wants to set up, bootstrap, install or replicate a software factory, an autonomous build loop, or "/next-task" in a repo, or wants Claude to build a product from a PRD issue by issue unattended, even if they don't say "factory".
 ---
 
 # Set up a software factory
 
-You're installing a Nook-style factory into the user's project. The factory itself is a set of files in their repo (a coordinator skill, three agent definitions, a picker, helpers, docs) plus GitHub labels, a pinned tracker issue and a seeded backlog. Your job is to adapt those files to the project's stack, get the inputs right, and hand over a loop the owner can start with `/loop /next-task`.
+You're installing a software factory into the user's project. The factory itself is a set of files in their repo (a coordinator skill, three agent definitions, a picker, helpers, docs) plus GitHub labels, a pinned tracker issue and a seeded backlog. Your job is to adapt those files to the project's stack, get the inputs right, and hand over a loop the owner can start with `/loop /next-task`.
 
 Why it works, so you can adapt it sensibly rather than copy it blindly: no agent checks its own work (separate builder, reviewer and QA, each pinned to a commit); acceptance criteria are written before code and every one has a test shown to fail without its code; CI on the merged result is the only path to the default branch; open questions never stall the loop (reversible ones ship a default that the PR and the issue record, irreversible ones block the issue); friction turns into proposals a human approves; and agents can't deploy, read secrets or change the factory's own rules without a human merge. `references/lessons.md` has the incidents behind these rules; read it if you're tempted to drop one.
 
@@ -66,5 +66,5 @@ If the user wants parallel work, and the single-lane loop has run cleanly, follo
 ## What not to do
 - Don't create labels, issues or PRs, or change repo settings, before the user's yes in step 5.
 - Don't merge the setup PR yourself.
-- Don't copy Nook's stack-specific content (Yjs, Konva, Vercel, Neon, its issue numbers) into another project's files.
+- Don't copy names, commands or numbers from the examples in `references/` into the project's files: they show the format only.
 - Don't drop a gate to make setup simpler (criteria-first, the break-and-confirm test check, independent verifiers, CI before merge, human merge for factory files). If the project truly can't support one yet, make enabling it an early backlog task and say so in the handover.

@@ -1,5 +1,5 @@
-// A lock file held by a process (#163): the e2e perf lock (apps/web/e2e/perfLock.ts) and
-// the factory's run lock (scripts/run-lock.mjs). The holder is named by PID and start
+// A lock file held by a process, such as the factory's run lock (scripts/run-lock.mjs) or
+// a lock that lets only one performance test run at a time. The holder is named by PID and start
 // time, so a PID the OS has reused never counts as the holder, and a holder that died
 // without giving the lock back leaves a lock the next taker takes over.
 import { spawnSync } from 'node:child_process';
@@ -16,7 +16,7 @@ const runPs = (args) => spawnSync('ps', args, { encoding: 'utf8' });
 /**
  * When process `pid` started, as `ps` prints it, or undefined if there is no such process.
  * Throws when `ps` can't tell (it didn't start, was killed, or printed nothing yet exited
- * 0): a holder is never judged gone on a failed probe (#330).
+ * 0): a holder is never judged gone on a failed probe.
  * @param {number} pid
  * @param {(args: string[]) => PsResult} [run]
  * @returns {string | undefined}
@@ -45,7 +45,7 @@ export function holderFor(pid) {
 
 /**
  * Whether the process a holder names still runs: the same PID, started at the same time.
- * A probe that fails counts as alive, so the lock is waited for, never taken (#330).
+ * A probe that fails counts as alive, so the lock is waited for, never taken.
  * @param {Holder} holder
  * @param {(pid: number) => string | undefined} [start]
  */
@@ -108,8 +108,8 @@ function place(path, content, pid) {
 }
 
 /**
- * Removes the lock at `path` if it still holds `raw`, content left by a holder that is gone
- * (#330). Only the run holding this content's breaker, `<path>.break-<hash of raw>` (taken
+ * Removes the lock at `path` if it still holds `raw`, content left by a holder that is gone.
+ * Only the run holding this content's breaker, `<path>.break-<hash of raw>` (taken
  * like a lock), may remove it, and it reads the lock again under the breaker first. A gone
  * holder can't take the lock again, so content still equal to `raw` is the stale lock
  * itself, and a fresh lock (another PID or start time) is never removed. A breaker left by

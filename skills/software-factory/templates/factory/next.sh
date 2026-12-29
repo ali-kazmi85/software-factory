@@ -58,7 +58,7 @@ if ((lanes > 1)) && [[ ! "$settle" =~ ^[0-9]$ ]]; then
   exit 2
 fi
 
-# Preflight: never pick a task while the proposals tracker has rows awaiting filing (#173).
+# Preflight: never pick a task while the proposals tracker has rows awaiting filing.
 # No open tracker issue means nothing to file, so picking carries on. A tracker that can't be
 # read stops the picker: skipping the check would silently leave approvals unfiled.
 fail_tracker() {
