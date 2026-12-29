@@ -7,7 +7,7 @@ description: Set up an autonomous Claude Code "software factory" in a GitHub-hos
 
 You're installing a Nook-style factory into the user's project. The factory itself is a set of files in their repo (a coordinator skill, three agent definitions, a picker, helpers, docs) plus GitHub labels, a pinned tracker issue and a seeded backlog. Your job is to adapt those files to the project's stack, get the inputs right, and hand over a loop the owner can start with `/loop /next-task`.
 
-Why it works, so you can adapt it sensibly rather than copy it blindly: no agent checks its own work (separate builder, reviewer and QA, each pinned to a commit); acceptance criteria are written before code and every one has a test shown to fail without its code; CI on the merged result is the only path to the default branch; open questions never stall the loop (reversible ones ship a default and a `Decision:` issue, irreversible ones block the issue); friction turns into proposals a human approves; and agents can't deploy, read secrets or change the factory's own rules without a human merge. `references/lessons.md` has the incidents behind these rules; read it if you're tempted to drop one.
+Why it works, so you can adapt it sensibly rather than copy it blindly: no agent checks its own work (separate builder, reviewer and QA, each pinned to a commit); acceptance criteria are written before code and every one has a test shown to fail without its code; CI on the merged result is the only path to the default branch; open questions never stall the loop (reversible ones ship a default that the PR and the issue record, irreversible ones block the issue); friction turns into proposals a human approves; and agents can't deploy, read secrets or change the factory's own rules without a human merge. `references/lessons.md` has the incidents behind these rules; read it if you're tempted to drop one.
 
 Skill folder: this file's directory, called `$SKILL` below.
 
@@ -30,7 +30,7 @@ On a new branch `factory/setup`:
 node $SKILL/scripts/render.mjs --config <config> --target <repo> --dry-run
 node $SKILL/scripts/render.mjs --config <config> --target <repo>
 ```
-It writes `.claude/skills/next-task/SKILL.md`, `.claude/agents/{builder,qa,reviewer}.md`, `factory/` (picker, sync and decision helpers, backlog header), `scripts/` (read-only GitHub wrapper, run lock) and `docs/factory.md`, refusing to overwrite existing files or leave placeholders unfilled.
+It writes `.claude/skills/next-task/SKILL.md`, `.claude/agents/{builder,qa,reviewer}.md`, `factory/` (picker, sync helper, backlog header), `scripts/` (read-only GitHub wrapper, comment filter, run lock) and `docs/factory.md`, refusing to overwrite existing files or leave placeholders unfilled.
 
 Then read each rendered agent file once as its future reader would. Fix anything that reads oddly for this stack (a QA section written for browsers in a CLI project, say). Adapting the wording is expected; weakening a gate is not.
 
@@ -38,7 +38,7 @@ Add the factory section to `CLAUDE.md` from `$SKILL/github/claude-md-section.md`
 
 ## 3. Permissions and gates
 - `node $SKILL/scripts/merge-settings.mjs --target <repo> --default-branch <branch> --allow 'Bash(<check cmd>:*)' … --deny 'Bash(<prod deploy cmd>:*)' …` prints what it would add; show the user, then re-run with `--write`. Allow the project's install, check and test commands; deny its production deploy, destructive database and secret-reading commands.
-- Confirm CI runs `CHECK_CMD` and the full end-to-end suite on pull requests. If it doesn't, write the workflow for the stack, or make it T01.
+- Confirm CI runs `CHECK_CMD` and the full end-to-end suite on pull requests, drafts included, and on pushes to the default branch. If it doesn't, write the workflow for the stack, or make it T01.
 - Recommend branch protection on the default branch requiring CI (the user does this; it's a repo setting).
 
 ## 4. Backlog from the PRD
@@ -58,7 +58,7 @@ claude            # in auto mode or acceptEdits, so the loop isn't stalled by pr
 > /next-task      # one task, watch it end to end the first time
 > /loop /next-task
 ```
-Tell them what will wait on them: `factory:blocked` issues, `factory:triage` (follow-ups and `Decision:` issues), PRs labelled `factory:needs-human-merge`, and proposals to tick in the pinned tracker. Suggest watching the first two or three runs before leaving it unattended.
+Tell them what will wait on them: `factory:blocked` issues, `factory:triage` follow-ups, PRs labelled `factory:needs-human-merge`, and proposals to tick in the pinned tracker. Decisions a run shipped are on issues labelled `factory:decisions`; nothing waits for those. Suggest watching the first two or three runs before leaving it unattended.
 
 ## 7. Optional: lanes
 If the user wants parallel work, and the single-lane loop has run cleanly, follow `references/lanes.md`. Don't install lanes on day one.
