@@ -35,6 +35,7 @@ Every value is a string; multi-line values are fine (markdown).
 | `SAFETY_RULES_SHORT` | One sentence version for the reviewer | `Never run \`pnpm dev\`; it loads hosted credentials.` |
 | `SAFETY_SUMMARY` | One sentence for docs/factory.md | |
 | `REVIEW_FOCUS` | The project's own data-safety risks, one sentence | `mutations outside transactions, unbounded memory, leaked sockets, idempotency of retries.` |
+| `PROTECTED_AREAS` | Where a subtle bug costs most, so even a rare edge case holds up the PR and no re-check is shortened. One sentence with paths, or `none.` | `` `packages/billing/`, and any code that decides who can see a document. `` |
 | `QA_RUN_APP` | Markdown bullets: how QA builds and starts the app on its own ports with local services or mocks | |
 | `QA_DRIVE` | How QA exercises it | `Playwright in Chromium and WebKit` / `the CLI against fixture repos` / `HTTP requests with curl` |
 | `DESIGN_REFS` | Design reference files, or `none: no design references` | |
@@ -66,6 +67,7 @@ Merging doesn't deploy. Skip this step; releases are a human action.
 - The production URL, and whether merges to the default branch deploy.
 - Which hosted resources and commands agents must never touch (confirm what you found).
 - Whether there are design references, and where.
+- Which parts of the code need the strictest checks (`PROTECTED_AREAS`): suggest some, such as payments, permissions or stored data.
 - Anything the PRD leaves ambiguous that blocks backlog drafting (scope of the first milestone).
 
 Write the config to the scratchpad, not the repo: it's an input to rendering, not a project file.

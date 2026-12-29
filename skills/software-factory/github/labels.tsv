@@ -2,6 +2,7 @@ factory	B0502C	Part of the factory backlog
 factory:in-progress	C68B2C	Claimed by a factory run
 factory:blocked	B93A2E	Needs a human; the latest comment says what
 factory:triage	6B6158	Filed by a run; promote or close
+factory:decisions	0B7285	Shipped with decisions for the owner to look at
 factory:needs-human-merge	8E44AD	Changes the factory itself; a human merges it
 factory:proposals	1D76DB	The pinned proposals tracker (not a task)
 factory:p1	D93F0B	Runs before everything else that's ready

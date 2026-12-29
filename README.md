@@ -7,8 +7,8 @@ It's modelled on the factory that built [Nook](https://github.com/ali-kazmi85/no
 ## How the factory works
 
 - **Four agents, separate jobs.** A coordinator picks the work and ships it, but never writes code. A fresh builder implements each issue. An independent reviewer and an independent QA agent verify it, each in its own git worktree pinned to a commit.
-- **Gates before your users.** Acceptance criteria are written before code. Every criterion needs a test shown to fail without its code. Review and QA run up to 3 rounds. CI must pass on the branch merged with main. After each deploy, production gets a read-only check.
-- **Decisions never stall the loop.** A reversible decision ships a safe default and files a `Decision:` issue for you. An irreversible one blocks that issue with the options written out, and the loop moves on.
+- **Gates before your users.** Acceptance criteria are written before code. Every criterion needs a test shown to fail without its code. Review, QA and CI run side by side, for up to 3 rounds. CI must pass on the branch merged with main. After each deploy, production gets a read-only check.
+- **Decisions never stall the loop.** A reversible decision ships a safe default, recorded in the PR and on the issue. An irreversible one blocks that issue with the options written out, and the loop moves on.
 - **It improves itself, with your approval.** When a run hits friction, it proposes fixes in a pinned tracker issue. You tick the ones to build. Changes to the factory's own rules always wait for a human merge.
 - **Guardrails.** Agents can't deploy, read secrets, use hosted databases locally, or change their own rules.
 
